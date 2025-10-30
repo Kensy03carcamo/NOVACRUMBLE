@@ -1,0 +1,505 @@
+rt!DOCT<YPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crumble Nova | Repostería de Galletas Artesanales</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de la fuente Inter de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        /* Definición de colores y fuentes personalizados para Crumble Nova */
+        :root {
+            --color-primary: #FEF3C7; /* Amarillo muy suave (Mantequilla) */
+            --color-secondary: #FDE68A; /* Amarillo más intenso (Toque dorado) */
+            --color-accent: #EC4899; /* Rosa vibrante (Toque moderno/creativo) */
+            --color-text: #374151; /* Gris oscuro */
+        }
+        .font-sans-modern { font-family: 'Inter', sans-serif; }
+        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+
+        /* --- NUEVO ESTILO PARA SCROLL SUAVE --- */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .btn-primary {
+            @apply inline-block px-8 py-3 text-lg font-bold transition duration-300 transform bg-pink-500 rounded-full shadow-lg text-white hover:bg-pink-600 hover:scale-105;
+        }
+        .card-bg {
+            @apply bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition duration-300;
+        }
+        .zero-label {
+            @apply absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md;
+        }
+
+        /* --- ESTILOS PARA INTERACTIVIDAD EN PRODUCTOS --- */
+        
+        .product-card {
+            @apply bg-white rounded-xl overflow-hidden shadow-lg relative transition-all duration-300 ease-in-out;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+        }
+
+        .price-tag {
+            @apply text-xl font-bold transition-all duration-300 ease-in-out inline-block;
+            position: relative;
+            overflow: hidden;
+            -webkit-mask-image: -webkit-radial-gradient(white, black);
+        }
+
+        .price-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-25deg);
+            opacity: 0;
+        }
+        
+        .product-card:hover .price-tag {
+            transform: scale(1.15);
+            color: #EC4899;
+            text-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+        }
+        
+        .product-card:hover .price-tag::before {
+            opacity: 1;
+            animation: shine-effect 1.2s cubic-bezier(0.215, 0.610, 0.355, 1) 0.1s;
+        }
+
+        @keyframes shine-effect {
+            100% {
+                left: 125%;
+            }
+        }
+
+        /* --- ESTILOS PARA LA NUEVA SECCIÓN DE HISTORIA --- */
+        .historia-card {
+            display: inline-block;
+            padding: 2.5rem;
+            border-radius: 1.5rem; /* 24px */
+            background-color: rgba(255, 255, 255, 0.05); /* Fondo semitransparente */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            animation: pulse-glow 3s infinite ease-in-out;
+            text-decoration: none; /* Quitar subrayado del enlace */
+        }
+
+        .historia-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 0 50px 0 rgba(236, 72, 153, 0.6); /* Sombra rosa al pasar el mouse */
+            animation-play-state: paused; /* Pausar la animación de pulso al interactuar */
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 8px 32px 0 rgba(236, 72, 153, 0.2); }
+            50% { box-shadow: 0 8px 40px 0 rgba(236, 72, 153, 0.4); }
+            100% { box-shadow: 0 8px 32px 0 rgba(236, 72, 153, 0.2); }
+        }
+
+        .text-gradient-highlight {
+            background-image: linear-gradient(45deg, #f87171, #ec4899, #fde047);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .text-shadow-lg { text-shadow: 0 4px 8px rgba(0,0,0,0.6); }
+
+        /* --- NUEVOS ESTILOS PARA HERO CON VIDEO CINEMATOGRÁFICO --- */
+        .hero-text-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: text-fade-in 1s forwards;
+        }
+
+        @keyframes text-fade-in {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- ESTILO PARA EL FONDO --- */
+        body {
+            background-color: #fef9e7;
+            background-image: radial-gradient(circle at top, #fffbeb, #fef9e7);
+        }
+    </style>
+</head>
+<body class="font-sans-modern text-stone-700">
+
+    <!-- Navbar Sticky -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#home" class="transition duration-150 transform hover:scale-105">
+                <!-- IMAGEN CORREGIDA: Se reemplazó el logo local por un placeholder visible -->
+                <img src="https://placehold.co/150x50/FDE68A/374151?text=Crumble+Nova" alt="Logo de Crumble Nova" class="h-10 sm:h-12 w-auto rounded-md">
+            </a>
+            <div class="hidden md:flex space-x-8 text-lg font-semibold">
+                <a href="#menu" class="text-stone-700 hover:text-pink-500 transition duration-150">Menú</a>
+                <a href="#historia" class="text-stone-700 hover:text-pink-500 transition duration-150">Nuestra Historia</a>
+                <a href="#pedidos" class="text-stone-700 hover:text-pink-500 transition duration-150">Pedidos</a>
+            </div>
+            <a href="#menu" class="hidden md:block bg-yellow-400 text-stone-800 px-5 py-2 rounded-full font-bold hover:bg-yellow-500 transition duration-150 shadow-md">
+                ¡Pedir Ahora!
+            </a>
+            <button class="md:hidden text-stone-700 text-2xl">
+                &#9776; <!-- Icono de Hamburguesa -->
+            </button>
+        </nav>
+    </header>
+
+    <main class="relative">
+        <!-- SECCIÓN 1: HERO CON VIDEO DE PRODUCTO CINEMATOGRÁFICO -->
+        <section id="home" class="relative flex items-center justify-center min-h-screen text-center text-white overflow-hidden">
+            <!-- Imagen de fondo: Real, irresistible y profesional -->
+            <img src="E:\informatica\6c6cba55-da2d-46ab-ac76-744ba10f1b37.jfif"
+                 alt="Foto de varias galletas artesanales apiladas" 
+                 class="absolute z-0 w-full h-full object-cover">
+            
+            <div class="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
+            
+            <!-- Contenido Coreografiado -->
+            <div class="relative z-20 flex flex-col items-center justify-center max-w-4xl mx-auto px-4">
+                                
+                <!-- Información Animada -->
+                <div class="flex flex-col items-center gap-4">
+                    <h1 class="text-5xl sm:text-6xl lg:text-8xl font-serif-elegant font-extrabold leading-tight mb-4 text-shadow-lg hero-text-reveal" style="animation-delay: 0.2s;">
+                        Pasión en <br> <span class="text-yellow-300">Cada Bocado</span>.
+                    </h1>
+                                        
+                    <p class="text-xl sm:text-2xl mt-4 max-w-lg mx-auto text-shadow font-light hero-text-reveal" style="animation-delay: 1s;">
+                        Siente la textura, vive el sabor.
+                    </p>
+                </div>
+
+                 <a href="#menu" class="btn-primary mt-10 hero-text-reveal" style="animation-delay: 1.4s;">
+                    Descubre la Colección
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: LO QUE NOS HACE ESPECIALES - CERCANA Y ARTESANAL -->
+        <section id="historia-intro" class="py-20 bg-white transition-all duration-500 ease-in-out hover:z-40 hover:shadow-2xl hover:scale-[1.01] hover:-rotate-1">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-serif-elegant font-bold text-pink-600 mb-4">La Magia Detrás del Crumble</h2>
+                <p class="text-xl text-stone-600 mb-12 max-w-3xl mx-auto">
+                    En **Crumble Nova**, cada galleta se amasa con pasión y un toque de locura creativa. Somos una repostería moderna con alma de hogar.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Característica 1: Artesanal -->
+                    <div class="card-bg">
+                        <span class="text-5xl text-yellow-600 mb-4 inline-block">🍪</span>
+                        <h3 class="text-2xl font-bold mb-3 text-stone-800">100% Artesanal</h3>
+                        <p class="text-stone-600">Hechas a mano, sin atajos. Ingredientes frescos y locales para un sabor inigualable.</p>
+                    </div>
+                    <!-- Característica 2: Innovación -->
+                    <div class="card-bg">
+                        <span class="text-5xl text-pink-600 mb-4 inline-block">✨</span>
+                        <h3 class="text-2xl font-bold mb-3 text-stone-800">Diseño Nova</h3>
+                        <p class="text-stone-600">Sabores inesperados y presentaciones que parecen obras de arte. ¡La creatividad se come!</p>
+                    </div>
+                    <!-- Característica 3: Cercanía -->
+                    <div class="card-bg">
+                        <span class="text-5xl text-green-600 mb-4 inline-block">💖</span>
+                        <h3 class="text-2xl font-bold mb-3 text-stone-800">Con Amor de Hogar</h3>
+                        <p class="text-stone-600">Queremos ser tu pastelería favorita, la de confianza, la que te alegra el día.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN DE LLAMADA A LA ACCIÓN - HISTORIA -->
+        <section class="py-24 bg-stone-800 transition-all duration-500 ease-in-out hover:z-40 hover:shadow-2xl hover:scale-[1.01] hover:-rotate-1">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <a href="#historia" class="historia-card group">
+                    <div class="historia-card-content">
+                        <span class="text-5xl mb-4 block">✨</span>
+                        <h2 class="text-4xl font-serif-elegant font-bold text-white mb-3">
+                            El Secreto está en la Masa
+                        </h2>
+                        <p class="text-lg text-yellow-100/80 mb-6 max-w-2xl mx-auto">
+                            Descubre la pasión, los sueños y la pizca de magia que horneamos en cada galleta.
+                        </p>
+                        <div class="inline-block px-8 py-3 text-lg font-bold text-stone-800 bg-yellow-400 rounded-full transition-transform duration-300 group-hover:scale-110 shadow-lg">
+                            Leer Nuestra Historia
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3A: MENÚ DESTACADO - COLECCIÓN ESTELAR (REGULAR) -->
+        <section id="menu" class="py-20 bg-yellow-50 transition-all duration-500 ease-in-out hover:z-40 hover:shadow-2xl hover:scale-[1.01] hover:-rotate-1">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-center text-5xl font-serif-elegant font-bold text-stone-800 mb-12">Nuestra Colección Estelar</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"> 
+                    
+                    <!-- Producto 1: Clásica Nova XL -->
+                    <div class="product-card">
+                        <img src="https://i.ytimg.com/vi/hZ9wrNqFULE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCR8iYkWwU0bN2M_SuBwehl0HZnlQ" 
+                             alt="Galleta Chocochip extra grande y suave" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-pink-600 mb-2">Clásica Nova XL</h3>
+                            <p class="text-stone-600 text-sm mb-4">La Chocochip de tu infancia, pero 5 veces mejor. Centro melcochudo, bordes crujientes.</p>
+                            <span class="price-tag text-yellow-600">$4.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Producto 2: Matcha y Frambuesa (Innovador) -->
+                    <div class="product-card">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Galleta verde con trozos de frambuesa y glaseado rosa" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-pink-600 mb-2">Matcha Galáctica</h3>
+                            <p class="text-stone-600 text-sm mb-4">El sabor terroso del matcha se encuentra con la acidez de la frambuesa. ¡Una galleta que te teletransporta!</p>
+                            <span class="price-tag text-yellow-600">$5.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Producto 3: Red Velvet y Queso Crema (Tierna) -->
+                    <div class="product-card">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Galleta Red Velvet con relleno cremoso" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-pink-600 mb-2">Terciopelo Carmesí</h3>
+                            <p class="text-stone-600 text-sm mb-4">Suave terciopelo rojo con un corazón de queso crema irresistible. Pura dulzura y cariño.</p>
+                            <span class="price-tag text-yellow-600">$5.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Producto 4: Galleta Luna Nova (Tipo 0) -->
+                    <div class="product-card">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Galleta de vainilla con lavanda y chocolate blanco" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-pink-600 mb-2">Galleta Luna Nova</h3>
+                            <p class="text-stone-600 text-sm mb-4">Base de vainilla suave con un toque aromático de lavanda y chispas de chocolate blanco. ¡Un sueño!</p>
+                            <span class="price-tag text-yellow-600">$4.75</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3B: MENÚ DESTACADO - COLECCIÓN ZERO NOVA (SIN AZÚCAR) -->
+        <section id="menu-zero" class="py-10 bg-yellow-50 transition-all duration-500 ease-in-out hover:z-40 hover:shadow-2xl hover:scale-[1.01] hover:-rotate-1">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-center text-4xl font-serif-elegant font-bold text-stone-800 mb-10 border-b-2 border-pink-300 pb-4">
+                    Colección Zero Nova <span class="text-green-500">(0% Azúcar)</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-8"> 
+                    
+                    <!-- Producto 5: Cookie Boom (Zero) -->
+                    <div class="product-card">
+                        <span class="zero-label">ZERO</span>
+                        <img src="https://images.pexels.com/photos/1191639/pexels-photo-1191639.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+                             alt="Galleta de avena sin azúcar con frutas" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-stone-800 mb-2">Cookie Boom</h3>
+                            <p class="text-stone-600 text-sm mb-4">Sabor explosivo sin la culpa. Base de avena y endulzantes naturales.</p>
+                            <span class="price-tag text-green-600">$2.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Producto 6: Crunchee (Zero) -->
+                    <div class="product-card">
+                        <span class="zero-label">ZERO</span>
+                        <img src="https://th.bing.com/th/id/OIP.OXW-PmgSY_IODrYynXSqoAHaE8?w=243&h=180&c=7&r=0&o=7&pid=1.7&rm=3" 
+                             alt="Galleta de chocolate oscuro sin azúcar" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-stone-800 mb-2">Crunchee</h3>
+                            <p class="text-stone-600 text-sm mb-4">El crujido que amas, completamente libre de azúcar. Perfecta para mojar.</p>
+                            <span class="price-tag text-green-600">$1.80</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Producto 7: Galletix (Zero) -->
+                    <div class="product-card">
+                        <span class="zero-label">ZERO</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5e32VO51BfUYhEoZOjuThUUJbCarLLqRx9Q&s" 
+                             alt="Galleta integral con nueces sin azúcar" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-stone-800 mb-2">Galletix</h3>
+                            <p class="text-stone-600 text-sm mb-4">Integral y llena de fibra. Ideal para el desayuno o la merienda saludable.</p>
+                            <span class="price-tag text-green-600">$3.10</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Producto 8: SweetBite (Zero) -->
+                    <div class="product-card">
+                        <span class="zero-label">ZERO</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHJSHDSX1ylY52t3RIWaRdhwxRXNOISFKSZw&s" 
+                             alt="Galleta con un poco de canela y especias sin azúcar" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-stone-800 mb-2">SweetBite</h3>
+                            <p class="text-stone-600 text-sm mb-4">El bocado dulce que no te fallará. Con un toque de vainilla y canela.</p>
+                            <span class="price-tag text-green-600">$3.90</span>
+                        </div>
+                    </div>
+
+                    <!-- Producto 9: ChocoPop (Zero) -->
+                    <div class="product-card">
+                        <span class="zero-label">ZERO</span>
+                        <!-- IMAGEN CORREGIDA: Se movió la URL del 'alt' al 'src' -->
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQrVqmQIZmMuKgTfHlkVLGXFQBWV7JXYSZAQ&s" 
+                             alt="Galleta ChocoPop sin azúcar" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-serif-elegant font-bold text-stone-800 mb-2">ChocoPop</h3>
+                            <p class="text-stone-600 text-sm mb-4">Para los amantes del cacao puro. Intensidad de chocolate sin azúcares añadidos.</p>
+                            <span class="price-tag text-green-600">$1.50</span>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="#" class="btn-primary">Ver Menú Completo y Comprar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: HISTORIA - COMPLETAMENTE REDISEÑADA -->
+        <section id="historia" class="py-24 bg-amber-50/50 transition-all duration-500 ease-in-out hover:z-40 hover:shadow-2xl hover:scale-[1.01] hover:-rotate-1">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-5xl font-serif-elegant font-bold text-stone-800 mb-4">Nuestra Historia: Amasar Sueños</h2>
+                    <p class="text-xl text-stone-600 max-w-3xl mx-auto">Un viaje de pasión, creatividad y muchas, muchas galletas perfectas.</p>
+                </div>
+                
+                <!-- Timeline/Historia en Bloques -->
+                <div class="space-y-24">
+                    
+                    <!-- Bloque 1: El Origen -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+                        <div class="md:w-1/2 md:order-2">
+                             <h3 class="text-3xl font-serif-elegant font-bold text-pink-600 mb-4">El Sueño en una Pequeña Cocina</h3>
+                             <p class="text-lg text-stone-700 leading-relaxed">
+                                 <strong class="text-stone-800">Crumble Nova</strong> nació de una chispa de rebeldía y un gran sueño: redefinir el universo de las galletas. Cansados de lo predecible, nos propusimos ser el punto de encuentro entre la nostalgia de la receta de la abuela y la audacia de la experimentación culinaria.
+                             </p>
+                        </div>
+                        <div class="md:w-1/2 md:order-1">
+                            <img src="E:\informatica\6c6cba55-da2d-46ab-ac76-744ba10f1b37.jfif" 
+                                 alt="[Ilustración o foto de la primera cocina o bocetos de galletas]" 
+                                 class="w-full h-auto rounded-2xl shadow-xl transform hover:-rotate-2 transition duration-500 ease-in-out border-8 border-white">
+                        </div>
+                    </div>
+
+                    <!-- Bloque 2: La Filosofía -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+                        <div class="md:w-1/2">
+                             <h3 class="text-3xl font-serif-elegant font-bold text-yellow-600 mb-4">Innovación desde el Corazón</h3>
+                             <p class="text-lg text-stone-700 leading-relaxed">
+                                Nuestra filosofía es una mezcla de obsesión por la calidad y una pizca de locura. Cada ingrediente es seleccionado con un propósito, garantizando esa textura perfecta: <strong class="text-pink-600">crujiente por fuera, melcochuda por dentro</strong>.
+                             </p>
+                              <p class="font-serif-elegant text-2xl mt-6 text-gradient-highlight font-bold">
+                                "Innovación desde el corazón"
+                            </p>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="https://www.thedailymeal.com/img/gallery/19-mistakes-to-avoid-when-making-chocolate-chip-cookies/l-intro-1688391609.jpg" 
+                                 alt="Foto del proceso de amasar galletas" 
+                                 class="w-full h-auto rounded-2xl shadow-xl transform hover:rotate-2 transition duration-500 ease-in-out border-8 border-white">
+                        </div>
+                    </div>
+
+                    <!-- Bloque 3: La Misión -->
+                     <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+                        <div class="md:w-1/2 md:order-2">
+                             <h3 class="text-3xl font-serif-elegant font-bold text-green-600 mb-4">Más que Galletas, una Comunidad</h3>
+                             <p class="text-lg text-stone-700 leading-relaxed">
+                                Crumble Nova es una celebración del espíritu emprendedor. Cada caja que horneamos lleva un pedacito de nuestra historia, de nuestra pasión y del cariño que ponemos en cada detalle.
+                             </p>
+                             <p class="font-serif-elegant text-2xl mt-6 text-gradient-highlight font-bold">
+                                "Motivación que contagia"
+                            </p>
+                        </div>
+                        <div class="md:w-1/2 md:order-1">
+                            <img src="https://img.freepik.com/premium-photo/cooking-class-culinary-bakery-food-people-concept-happy-group-friends-male-chef-cook-baking-kitchen_380164-99289.jpg" 
+                                 alt="[Foto del equipo Crumble Nova sonriendo, mostrando el producto final]" 
+                                 class="w-full h-auto rounded-2xl shadow-xl transform hover:-rotate-2 transition duration-500 ease-in-out border-8 border-white">
+                        </div>
+                    </div>
+
+                </div>
+                 <div class="text-center mt-24 border-t-2 border-yellow-200 pt-12">
+                     <p class="font-bold text-stone-800 text-xl max-w-2xl mx-auto">
+                        Gracias por unirte a nuestra aventura. Eres la razón por la que seguimos horneando sueños.
+                    </p>
+                    <p class="text-md italic text-stone-500 mt-4">- Con cariño, el Equipo Crumble Nova.</p>
+                 </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: PEDIDOS PERSONALIZADOS Y CONTACTO - INNOVADOR -->
+        <section id="pedidos" class="py-20 bg-pink-100/70 transition-all duration-500 ease-in-out hover:z-40 hover:shadow-2xl hover:scale-[1.01] hover:-rotate-1">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-center text-4xl font-serif-elegant font-bold text-stone-800 mb-10">¿Tienes una idea Nova? ¡Hablemos!</h2>
+                <div class="card-bg max-w-3xl mx-auto">
+                    <p class="text-center text-lg text-stone-700 mb-6">
+                        Creamos galletas para eventos, regalos corporativos, o esa combinación de sabores que nadie se ha atrevido a hacer. Cuéntanos tu proyecto y lo horneamos.
+                    </p>
+                    <form action="#" method="POST" class="space-y-4">
+                        <div>
+                            <label for="nombre" class="block text-sm font-medium text-stone-700">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre o empresa"
+                                   class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm p-3 focus:border-pink-500 focus:ring-pink-500 bg-yellow-50/50">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-stone-700">Email</label>
+                            <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com"
+                                   class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm p-3 focus:border-pink-500 focus:ring-pink-500 bg-yellow-50/50">
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-stone-700">Detalles de tu Pedido</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Quiero 100 galletas de sabor 'Chocochip Estelar' para el evento de mi empresa..."
+                                      class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm p-3 focus:border-pink-500 focus:ring-pink-500 bg-yellow-50/50"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn-primary">
+                                Enviar Consulta Nova
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer - Cercana y Funcional -->
+    <footer class="bg-stone-800 text-white py-10 transition-all duration-500 ease-in-out hover:z-40 hover:shadow-2xl hover:scale-[1.01] hover:-rotate-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xl font-serif-elegant font-semibold mb-4">Crumble Nova</p>
+            <p class="text-sm mb-2">Síguenos en <a href="#" class="text-pink-400 hover:text-pink-300">Instagram</a> y <a href="#" class="text-pink-400 hover:text-pink-300">Facebook</a></p>
+            <p class="text-sm">&copy; 2025 Crumble Nova. Todos los derechos reservados. | Hecho con cariño.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
